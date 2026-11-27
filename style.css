@@ -926,3 +926,48 @@ body.no-wa .note-card .btn--wa { background: var(--grad); }
 @media (max-width: 1080px) {
   .hero-par, .hero-par--slow { animation: none !important; }
 }
+
+/* =========================================================
+   v4 — photos
+   ========================================================= */
+.media-split { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+.media-split .split__text { margin: 18px 0 26px; }
+.media { position: relative; margin: 0; }
+.media__frame { position: relative; border-radius: 28px; overflow: hidden; box-shadow: var(--shadow-lg); aspect-ratio: 4 / 3; background: var(--bg-soft); }
+.media__frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+.media:hover .media__frame img { transform: scale(1.06); }
+.media::before { content: ""; position: absolute; inset: -14px 14px 14px -14px; border-radius: 32px; background: linear-gradient(135deg, var(--c1, #5b4cf5), var(--c2, #ec4899)); opacity: .18; z-index: -1; }
+.media__badge { position: absolute; right: -18px; bottom: -22px; display: flex; align-items: center; gap: 12px; max-width: 78%; background: rgba(255, 255, 255, .94); backdrop-filter: blur(10px); border: 1px solid var(--line); border-radius: 18px; padding: 14px 18px; box-shadow: var(--shadow); animation: hv-float 6s ease-in-out infinite; }
+.media__badge .svc-card__ic { width: 44px; height: 44px; border-radius: 13px; flex-shrink: 0; }
+.media__badge .svc-card__ic svg { width: 21px; height: 21px; }
+.media__badge b { display: block; font-size: 15.5px; }
+.media__badge small { display: block; font-size: 12.5px; color: var(--ink-3); line-height: 1.35; }
+.media--audit { margin-top: 34px; }
+.media--audit::before { display: none; }
+
+.collage { position: relative; padding: 0 12% 14% 0; }
+.collage__big { border-radius: 28px; overflow: hidden; box-shadow: var(--shadow-lg); aspect-ratio: 4 / 3; }
+.collage__sm { position: absolute; right: 0; bottom: 0; width: 46%; aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden; border: 6px solid #fff; box-shadow: var(--shadow-lg); animation: hv-float 7s ease-in-out infinite; }
+.collage img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+.collage:hover img { transform: scale(1.05); }
+.collage__card { position: absolute; left: -16px; bottom: 9%; display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 14px 18px; box-shadow: var(--shadow); animation: hv-float 6s -2s ease-in-out infinite; z-index: 2; }
+.collage__card b { display: block; font-size: 17px; line-height: 1.2; }
+.collage__card small { color: var(--ink-3); font-size: 12.5px; }
+.collage__ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(135deg, #f59e0b, #ec4899); }
+.collage__ic svg { width: 20px; height: 20px; fill: #fff; stroke: none; }
+.collage__dots { position: absolute; top: -26px; right: 6%; width: 120px; height: 90px; z-index: -1; background-image: radial-gradient(#c4b5fd 2px, transparent 2.5px); background-size: 16px 16px; }
+.ticks { list-style: none; display: grid; gap: 12px; margin-bottom: 30px; }
+.ticks li { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--ink-2); }
+.ticks svg { width: 22px; height: 22px; padding: 4px; border-radius: 50%; flex-shrink: 0; background: #ede9fe; stroke: var(--primary); fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 1080px) {
+  .media-split { grid-template-columns: 1fr; gap: 56px; }
+  .media, .collage { max-width: 620px; }
+}
+@media (max-width: 560px) {
+  .media__badge { right: 8px; bottom: -26px; max-width: 88%; padding: 10px 14px; }
+  .media::before { inset: -8px 8px 8px -8px; }
+  .collage__card { left: 0; padding: 10px 14px; }
+  .collage__card b { font-size: 15px; }
+  .collage__sm { border-width: 4px; }
+}

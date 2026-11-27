@@ -9,7 +9,7 @@ const site = {
   email: "info@webify.website",
   // WhatsApp number with country code, digits only, e.g. "923001234567"
   whatsapp: "",
-  // Optional phone number to show on the site, e.g. "+92 300 1234567"
+  // Optional phone number to show on the site, e.g. "+1 555 123 4567"
   phone: "",
   tagline: "Premium Digital Marketing Agency",
   description:
@@ -71,7 +71,7 @@ const services = [
     ],
     features: [
       { t: "Business Websites", d: "Professional multi‑page websites that present your company, services and contact details with clarity and style." },
-      { t: "E‑commerce Stores", d: "Online stores with product catalogs, cart, checkout, COD and payment gateway integration (JazzCash, Easypaisa, Stripe, PayPal)." },
+      { t: "E‑commerce Stores", d: "Online stores with product catalogs, cart, checkout, COD and payment gateway integration (Stripe, PayPal, Square and local gateways)." },
       { t: "WordPress Development", d: "Custom WordPress sites with an easy dashboard so you can edit text, images and blogs without touching code." },
       { t: "Shopify Stores", d: "Conversion‑focused Shopify setup, theme customization, apps and product uploads — ready to start selling." },
       { t: "Landing Pages", d: "High‑converting single pages built for ads, launches and lead generation campaigns." },
@@ -477,7 +477,7 @@ const services = [
     faqs: [
       { q: "Is your content original?", a: "Yes. Every piece is written by our team and checked for plagiarism before delivery." },
       { q: "Can you write in my brand's tone?", a: "Absolutely. We study your existing content and brand to match your voice — whether formal, friendly or bold." },
-      { q: "Do you write in Urdu as well?", a: "Yes, we can write content in English and Urdu (including Roman Urdu for social media)." },
+      { q: "Do you write for international audiences?", a: "Yes. We write in clear, native-quality English and adapt spelling, tone and references for your market — US, UK, Australia, Middle East or anywhere else." },
       { q: "Will the content be SEO‑optimized?", a: "Yes. We research keywords and structure every piece with proper headings, meta descriptions and internal linking." },
       { q: "Can you publish the blogs on my website?", a: "Yes, we can format and publish directly to WordPress or most other platforms." },
     ],

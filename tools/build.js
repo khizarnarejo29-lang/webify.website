@@ -110,11 +110,11 @@ const contactForm = (selected, title = "Get your free quote", sub = "Tell us abo
 const leadForm = (selected) => `
   <form class="form js-lead-form" novalidate>
     <div class="form__row">
-      <label>Your Name *<input type="text" name="name" required placeholder="Ali Khan" autocomplete="name" /></label>
-      <label>Email *<input type="email" name="email" required placeholder="you@email.com" autocomplete="email" /></label>
+      <label>Your Name *<input type="text" name="name" required placeholder="John Smith" autocomplete="name" /></label>
+      <label>Email *<input type="email" name="email" required placeholder="john@company.com" autocomplete="email" /></label>
     </div>
     <div class="form__row">
-      <label>Phone / WhatsApp<input type="tel" name="phone" placeholder="+92 3xx xxxxxxx" autocomplete="tel" /></label>
+      <label>Phone / WhatsApp<input type="tel" name="phone" placeholder="+1 (555) 123-4567" autocomplete="tel" /></label>
       <label>Service<select name="service" class="js-service">${serviceOptions(selected)}</select></label>
     </div>
     <label>Project Details *<textarea name="message" rows="4" required placeholder="Tell us about your business and what you need..."></textarea></label>
@@ -211,6 +211,32 @@ const workGrid = (items) => `
     ${items.map((w) => `<div class="work__item reveal" data-cat="${w.cat}">${w.html}<div class="work__meta"><span>${w.label}</span><h4>${w.title}</h4></div></div>`).join("")}
   </div>`;
 
+
+
+/* ---------------- images ---------------- */
+const pic = (name, alt, cls = "", sizes = "(max-width: 860px) 92vw, 560px") =>
+  `<img class="${cls}" src="/images/${name}-1200.webp" srcset="/images/${name}-640.webp 640w, /images/${name}-1200.webp 1200w" sizes="${sizes}" width="1200" height="900" alt="${esc(alt)}" loading="lazy" decoding="async" />`;
+const svcAlt = {
+  "website-development": "Laptop showing website code on a developer's desk",
+  "website-design": "Laptop on a desk showing a clean, modern web design",
+  "logo-design": "Designer sketching a logo with a stylus on a tablet",
+  "business-card-design": "Designer working on print design with color swatches and a pen tablet",
+  "ebook-design": "Open book next to a cup of coffee",
+  "social-media-marketing": "Person managing social media on a phone and laptop",
+  "seo-marketing": "Laptop showing website traffic and SEO analytics",
+  "google-ads": "Advertising performance dashboard with charts",
+  "content-writing": "Fountain pen writing on paper",
+  "branding-graphics": "Brand color swatches and design materials",
+  "video-editing": "Video editing timeline on a screen",
+  "email-marketing": "Marketer planning an email campaign at a desk",
+};
+const collage = (big, bigAlt, small, smallAlt, label, sub) => `
+  <div class="collage reveal">
+    <div class="collage__big">${pic(big, bigAlt)}</div>
+    <div class="collage__sm">${pic(small, smallAlt, "", "(max-width: 860px) 50vw, 280px")}</div>
+    <div class="collage__card"><span class="collage__ic">${icon('<path d="M12 2 15 8.5 22 9.3l-5.2 4.8L18.2 21 12 17.6 5.8 21l1.4-6.9L2 9.3l7-.8z"/>')}</span><div><b>${label}</b><small>${sub}</small></div></div>
+    <div class="collage__dots"></div>
+  </div>`;
 
 /* ---------------- animated hero visual ---------------- */
 const heroVisual = () => {
@@ -437,7 +463,7 @@ const add = (url, html) => pages.push({ url, html });
 const homeFaqs = [
   { q: "What services does Webify offer?", a: "We offer website development, website design, logo design, business card design, e‑book design, social media marketing, SEO, Google Ads, content writing, branding & graphics, video editing and email marketing — everything your business needs to grow online." },
   { q: "How much do your services cost?", a: "Every business has different needs, so we prepare a custom quote after a free consultation. We offer packages that fit startups, small businesses and established brands — with no hidden charges." },
-  { q: "Do you work with clients outside Pakistan?", a: "Yes! We work with clients worldwide. Everything is handled online through WhatsApp, email and video calls." },
+  { q: "Do you work with international clients?", a: "Yes! We work with businesses worldwide. Everything is handled online through email, WhatsApp and video calls, and we adjust our working hours to fit your time zone." },
   { q: "How long does a typical project take?", a: "Logos and business cards take a few days, standard websites 1–2 weeks, and e‑commerce or custom projects 2–5 weeks. Marketing services like SEO and social media are ongoing monthly." },
   { q: "What is the payment process?", a: "For one‑time projects it's usually 50% advance and 50% on completion. Monthly services like social media and SEO are billed monthly with no long‑term contract." },
   { q: "Will I own my website, logo and accounts?", a: "Yes, 100%. All designs, source files, domains, and ad/social accounts belong to you." },
@@ -489,6 +515,26 @@ add("/", layout({
     <section class="bigtext" aria-hidden="true">
       <div class="bigtext__row bigtext__row--outline"><div class="bigtext__track">${[0,1].map(()=>["Websites","Branding","Logos","SEO","Social Media","Google Ads","Content","Video"].map(w=>`<span>${w}</span><i></i>`).join("")).join("")}</div></div>
       <div class="bigtext__row bigtext__row--fill"><div class="bigtext__track">${[0,1].map(()=>["Design","Develop","Market","Grow","Rank","Convert","Scale"].map(w=>`<span>${w}</span><i></i>`).join("")).join("")}</div></div>
+    </section>
+
+    <section class="section who">
+      <div class="container media-split">
+        ${collage("team-laptops", "Webify team collaborating on laptops", "team-planning", "Team planning a marketing strategy on a whiteboard", "12 services", "One dedicated team")}
+        <div class="reveal">
+          <span class="eyebrow">Who We Are</span>
+          <h2 class="h2">A creative team obsessed with <span class="serif gradient-text">your growth</span></h2>
+          <div class="split__text">
+            <p>Webify brings designers, developers, marketers and writers together under one roof — so your website, brand and marketing finally work as one.</p>
+            <p>We take time to understand your business, then build a digital presence that looks premium and brings in real customers, wherever in the world they are.</p>
+          </div>
+          <ul class="ticks">
+            <li>${check} Strategy, design, development & marketing in one place</li>
+            <li>${check} One point of contact from start to finish</li>
+            <li>${check} Clear timelines, transparent reporting</li>
+          </ul>
+          <div class="hero__actions"><a href="/about/" class="btn btn--primary">More About Us ${arrow}</a><a href="/contact/" class="btn btn--ghost">Talk to Us</a></div>
+        </div>
+      </div>
     </section>
 
     <section class="section why">
@@ -607,12 +653,17 @@ services.forEach((s) => {
     </section>
 
     <section class="section">
-      <div class="container split">
+      <div class="container media-split">
+        <figure class="media reveal" style="--c1:${s.c1};--c2:${s.c2}">
+          <div class="media__frame">${pic(s.slug, svcAlt[s.slug] || s.name)}</div>
+          <figcaption class="media__badge"><span class="svc-card__ic">${icon(s.icon)}</span><div><b>${s.name}</b><small>${s.bullets.join(" · ")}</small></div></figcaption>
+        </figure>
         <div class="reveal">
           <span class="eyebrow">Why it matters</span>
           <h2 class="h2">${s.introTitle}</h2>
+          <div class="split__text">${s.intro.map((p) => `<p>${p}</p>`).join("")}</div>
+          <a href="#quote" class="btn btn--primary">Get a Free Quote ${arrow}</a>
         </div>
-        <div class="split__text reveal">${s.intro.map((p) => `<p>${p}</p>`).join("")}</div>
       </div>
     </section>
 
@@ -680,12 +731,14 @@ add("/about/", layout({
     ${pageHero({ eyebrow: "About Webify", a: "We help businesses", b: "look world‑class.", text: "Webify is a digital marketing agency built on a simple belief: every business — big or small — deserves premium design and marketing that actually brings results.", crumb: [{ name: "About" }] })}
 
     <section class="section">
-      <div class="container split">
-        <div class="reveal"><span class="eyebrow">Our Story</span><h2 class="h2">Why we started Webify</h2></div>
-        <div class="split__text reveal">
+      <div class="container media-split">
+        ${collage("team-table", "Webify team working together around a table", "team-success", "Two colleagues celebrating a successful project", "Built on trust", "Quality · Honesty · Results")}
+        <div class="reveal"><span class="eyebrow">Our Story</span><h2 class="h2">Why we started Webify</h2>
+        <div class="split__text">
           <p>We saw the same story again and again: great businesses with poor websites, inconsistent branding and social media that brought no customers. Owners were stuck between unreliable freelancers and expensive agencies that treated them like a number.</p>
           <p>Webify was created to fix that. We bring together web developers, designers, marketers and writers into one team — so you get a complete, consistent digital presence without managing five different people.</p>
           <p>Today we help startups, local businesses and growing brands with everything from their first logo to complete marketing campaigns.</p>
+        </div>
         </div>
       </div>
     </section>
@@ -770,7 +823,7 @@ const bundles = [
 const pricingFaqs = [
   { q: "Why don't you show fixed prices?", a: "Because every business has different needs. A 3‑page website and a 50‑product store are very different projects. After a quick chat we send a clear, fixed quote — no hidden costs." },
   { q: "What are your payment terms?", a: "One‑time projects: 50% advance, 50% on completion. Monthly services: billed monthly in advance, cancel anytime with notice." },
-  { q: "Which payment methods do you accept?", a: "Bank transfer, JazzCash, Easypaisa and international methods like Wise/Payoneer for overseas clients." },
+  { q: "Which payment methods do you accept?", a: "We accept international bank transfer, PayPal, Wise and Payoneer. If you prefer another method, just ask and we'll do our best to accommodate it." },
   { q: "Can I combine services from different packages?", a: "Absolutely. All packages are flexible — mix and match the services you need and we'll quote accordingly." },
   { q: "Is ad spend included in marketing packages?", a: "No. Ad budgets are paid directly to Google, Meta or TikTok from your own account for full transparency." },
 ];
@@ -869,14 +922,15 @@ add("/free-audit/", layout({
             <li>${check}<div><b>Social media review</b><span>Content, consistency, branding & engagement</span></div></li>
             <li>${check}<div><b>Competitor snapshot</b><span>What your competitors do better — and how to beat them</span></div></li>
           </ul>
+          <figure class="media media--audit reveal"><div class="media__frame">${pic("digital-marketing", "Wooden letter tiles spelling digital marketing")}</div></figure>
         </div>
         <form class="form form--audit js-lead-form reveal" data-kind="audit" novalidate>
           <h3>Claim your free audit</h3>
           <p class="form__sub">Takes 30 seconds. Report delivered within 48 hours.</p>
-          <label>Your Name *<input type="text" name="name" required placeholder="Ali Khan" autocomplete="name" /></label>
-          <label>Email *<input type="email" name="email" required placeholder="you@email.com" autocomplete="email" /></label>
-          <label>Phone / WhatsApp<input type="tel" name="phone" placeholder="+92 3xx xxxxxxx" autocomplete="tel" /></label>
-          <label>Website URL (if any)<input type="text" name="website" placeholder="www.yourbusiness.com" /></label>
+          <label>Your Name *<input type="text" name="name" required placeholder="John Smith" autocomplete="name" /></label>
+          <label>Email *<input type="email" name="email" required placeholder="john@company.com" autocomplete="email" /></label>
+          <label>Phone / WhatsApp<input type="tel" name="phone" placeholder="+1 (555) 123-4567" autocomplete="tel" /></label>
+          <label>Website URL (if any)<input type="text" name="website" placeholder="www.yourcompany.com" /></label>
           <label>Facebook / Instagram page<input type="text" name="social" placeholder="instagram.com/yourbrand" /></label>
           <label>Your biggest goal *<select name="service" class="js-service"><option>Get more customers / leads</option><option>Rank higher on Google</option><option>Grow on social media</option><option>Improve or redesign website</option><option>Build a stronger brand</option></select></label>
           <input type="hidden" name="message" value="Free audit request" />
